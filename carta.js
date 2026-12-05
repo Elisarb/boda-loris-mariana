@@ -13,29 +13,18 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 const params = new URLSearchParams(location.search);
-const guest = (params.get('nombre') || '').trim();
-const seats = params.get('plazas') || (weddingConfig.rsvpForms[1] ? '1' : '2');
-const guestLabel = document.querySelector('#rsvp-guest');
-const capacity = document.querySelector('#rsvp-capacity');
-const rsvpLink = document.querySelector('#rsvp-link');
-const formTemplate = weddingConfig.rsvpForms[seats];
-
+const rawGuest = (params.get('nombre') || '').trim().replace(/^["“](.*)["”]$/u, '$1');
+const guest = Array.from(rawGuest.replace(/\s+/gu, ' ').trim()).slice(0, 150).join('');
+const greeting = document.querySelector('#saludo');
 if (guest) {
-  guestLabel.textContent = guest;
-  guestLabel.hidden = false;
-  capacity.textContent = seats === "2" ? capacity.dataset.double : capacity.dataset.single;
+  const multiple = /,|&|\s(?:y|e|und|and)\s/iu.test(guest);
+  greeting.textContent = (multiple ? greeting.dataset.group : greeting.dataset.single) + ' ' + guest;
+  greeting.hidden = false;
+  document.querySelector('.hero .scroll').href = '#music';
 }
-
-if (formTemplate) {
-  const formUrl = new URL(formTemplate);
-  for (const [field, value] of formUrl.searchParams) {
-    if (field.startsWith('entry.') && value === 'NOMBRE_PRUEBA') {
-      if (guest) formUrl.searchParams.set(field, guest);
-      else formUrl.searchParams.delete(field);
-      break;
-    }
-  }
-  rsvpLink.href = formUrl.href;
+const rsvpLink = document.querySelector('#rsvp-link');
+if (weddingConfig.rsvpForm) {
+  rsvpLink.href = weddingConfig.rsvpForm;
   rsvpLink.hidden = false;
   document.querySelector('#reply-status').hidden = true;
 }
@@ -96,6 +85,7 @@ if (intro) {
     soundtrack.play().catch(() => {});
     document.body.classList.add('opening-now');
     const reveal = () => {
+      if (intro.hidden) return;
       intro.hidden = true;
       letter.hidden = false;
       document.body.classList.remove('cover-page', 'opening-now');
@@ -104,7 +94,13 @@ if (intro) {
       heading.focus({ preventScroll: true });
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) reveal();
-    else setTimeout(reveal, 720);
+    else {
+      const envelope = intro.querySelector('.envelope');
+      envelope.addEventListener('animationend', event => {
+        if (event.target === envelope && event.animationName === 'envelope-farewell') reveal();
+      });
+      setTimeout(reveal, 2200);
+    }
   });
 }
 

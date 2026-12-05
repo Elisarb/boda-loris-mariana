@@ -156,7 +156,7 @@ body,.cover-page {
   background: repeating-linear-gradient(108deg,#637c9404 0 1px,transparent 1px 4px),#faf8f3;
 }
 .hero {
-  background: #faf8f3 url('portada-cerdena.png') center/cover no-repeat;
+  background: #faf8f3 url('portada-cerdena-mariana-loris.webp') center/cover no-repeat;
   mask-image: linear-gradient(#000 0 91%, transparent 100%);
 }
 .languages {
@@ -181,7 +181,7 @@ body,.cover-page {
 .hero { background:#faf8f3; isolation:isolate; }
 .hero::before {
   content:""; position:absolute; inset:57% 0 0; z-index:-1;
-  background:url('portada-cerdena.png') center bottom / 100% auto no-repeat;
+  background:url('portada-cerdena-mariana-loris.webp') center bottom / 100% auto no-repeat;
   mask-image:linear-gradient(transparent,#000 27%);
 }
 .panel::before { content:none; }
@@ -291,3 +291,131 @@ body,.cover-page {
 
 .inscription h1[tabindex="-1"]:focus { outline:none; }
 .panel.is-revealing > :not(.flight,.lorenzo) { animation:arrive .65s ease-out both; }
+
+/* A little room between chapters, in the invitation's existing blue palette. */
+.story .chapter { max-width:32rem; margin:clamp(23px,6.6vw,36px) auto 0; }
+.story .chapter h3 { margin:0 0 .35rem; color:#3e5771; font:500 clamp(1.38rem,4.6vw,1.66rem)/1.15 var(--serif); }
+.story .chapter p, .arrival p, #rsvp .rsvp-invitation {
+  margin:.25rem auto 0; max-width:37ch; font-size:clamp(1.10rem,3.8vw,1.22rem); line-height:1.55;
+}
+.story p.story-quote {
+  font:400 clamp(2.15rem,7.8vw,3rem)/1.08 "Mea Culpa",Georgia,serif;
+  color:#42627e; margin:1.45rem auto 1.65rem; max-width:17ch;
+}
+.story-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,4vw,20px); max-width:405px; margin:1.15rem auto 1.8rem; align-items:start; }
+.story-photos figure { margin:0; padding:6px; background:#fffdfa; box-shadow:0 4px 13px #344b6026; outline:1px solid #d5e0e9; }
+.story-photos img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; }
+.story-photos figcaption { margin:.50rem .05rem .30rem; color:#4b6580; font:500 .68rem/1.35 var(--sans); }
+.story-ring { display:block; width:min(42%,160px); margin-block:1.45rem 1.7rem; }
+.venue .painting { width:min(100%,410px); margin:.1rem auto .5rem; }
+.venue .venue-map { margin:.8rem auto 1.4rem; }
+.venue-map a { font:500 .82rem/1.3 var(--sans); text-underline-offset:.25em; }
+.venue .arrival { padding-top:.85rem; border-top:1px solid #7d97ac55; margin:0 auto; max-width:415px; }
+.arrival strong { display:inline-block; margin-bottom:.2em; }
+#rsvp .rsvp-invitation { margin:0 auto .8rem; }
+
+/* Let the cover breathe before the story begins. */
+.panel.story#carta { padding-top:clamp(74px,18vw,112px); }
+.civil-photos { margin:1.2rem auto 0; max-width:405px; }
+.civil-photos .story-photos { margin:0 auto .65rem; }
+.civil-photos img { padding:5px; background:#fffdfa; outline:1px solid #d5e0e9; box-shadow:0 4px 13px #344b6026; }
+.civil-photos figcaption { color:#4b6580; font:500 .68rem/1.35 var(--sans); }
+.venue .arrival { padding:0; border:0; margin:clamp(1.8rem,6.3vw,2.65rem) auto 0; }
+.dress-painting { width:min(100%,410px); mask-image:radial-gradient(ellipse at center,#000 58%,transparent 84%); }
+
+
+/* The RSVP is the only letter-shaped action on the invitation. */
+#rsvp .reply-envelope { isolation:auto; background:none; box-shadow:none; padding:0; margin:clamp(1.7rem,6.5vw,2.4rem) auto .35rem; }
+#rsvp .reply-envelope::before { content:none; }
+#rsvp .reply-envelope #reply { background:none; outline:none; box-shadow:none; margin:0; padding:0; }
+#rsvp .rsvp-letter-link:not([hidden]) {
+  display:block; isolation:isolate; position:relative; margin:1.75rem auto .5rem;
+  padding:.25rem .75rem 2rem; width:min(100%,302px);
+  text-decoration:none; color:#344e67; border-radius:4px;
+  background:linear-gradient(145deg,#b7cde0,#e1edf6 55%,#afc9df);
+  box-shadow:0 6px 16px #304b6728;
+}
+.rsvp-letter-link::before {
+  content:""; position:absolute; inset:-24px 0 auto; height:48px; z-index:-1;
+  background:linear-gradient(#abc4da,#c8deed);
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+.rsvp-letter-link::after {
+  content:""; position:absolute; inset:auto 0 0; height:57%; z-index:-1;
+  background:linear-gradient(145deg,#d2e3f0,#b8d1e6 75%); border-radius:0 0 4px 4px;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.rsvp-paper {
+  display:block; position:relative; top:-.45rem; padding:.85rem .55rem .8rem;
+  background:radial-gradient(ellipse at 2% 12%,#deebf48c,transparent 58%),#fffdfa;
+  outline:1px solid #b5cbe0; outline-offset:-5px;
+  box-shadow:0 3px 8px #344b602b; transition:transform .23s ease;
+}
+.rsvp-letter-link:hover .rsvp-paper,.rsvp-letter-link:focus-visible .rsvp-paper { transform:translateY(-4px); }
+.rsvp-letter-link:focus-visible { outline:2px solid #3e5771; outline-offset:6px; }
+.rsvp-paper-heading { display:block; font:400 clamp(1.65rem,6vw,2.2rem)/1.07 "Mea Culpa",Georgia,serif; }
+.rsvp-paper-label { display:block; margin-top:.4rem; font:500 .78rem/1.35 var(--sans); text-underline-offset:.25em; text-decoration:underline; }
+.rsvp-heart-seal {
+  position:absolute; left:50%; bottom:.34rem; transform:translateX(-50%);
+  display:grid; place-items:center; width:30px; aspect-ratio:1; border-radius:48% 53% 45% 51%;
+  border:3px double #8da9c0; color:#365874; background:radial-gradient(circle at 30% 25%,#e0edf6,#a8c3d9);
+}
+
+/* A handwritten salutation appears only in personalized invitations. */
+.guest-greeting:not([hidden]) {
+  margin:0; padding:clamp(1.7rem,6.8vw,2.7rem) 1.1rem 0;
+  color:#3e5771; text-align:center; overflow-wrap:anywhere; text-wrap:balance;
+  font:400 clamp(1.85rem,6.6vw,2.5rem)/1.16 "Mea Culpa",Georgia,serif;
+}
+.music-inline { scroll-margin-top:.8rem; }
+.guest-greeting:not([hidden]) + .panel.story#carta { padding-top:clamp(46px,10vw,70px); }
+#rsvp .rsvp-paper {
+  display:grid; place-items:center; min-height:5.25rem;
+  padding:.95rem .65rem; text-align:center;
+}
+#rsvp .rsvp-paper-heading { text-align:center; text-wrap:balance; }
+#rsvp .rsvp-deadline {
+  display:flex; flex-direction:column; align-items:center; gap:.3rem;
+  margin:1.25rem auto 0; color:#465f77; text-align:center;
+  font:500 .68rem/1.35 var(--sans); letter-spacing:.12em; text-transform:uppercase;
+}
+.rsvp-deadline time { font:500 italic 1.2rem/1.2 var(--serif); letter-spacing:0; text-transform:none; }
+
+/* Break the seal, lift the flap, then draw the card out of the pocket. */
+.envelope { isolation:isolate; }
+.envelope::before { z-index:2; transition:transform .65s .22s cubic-bezier(.36,.04,.32,1),filter .65s .22s; }
+.envelope::after {
+  inset:1% 1% auto; height:82%; z-index:0; clip-path:none; border-radius:3px;
+  background:linear-gradient(160deg,#dceaf4,#9eb8ce 82%);
+}
+.opening { z-index:4; }
+.caption { transition:opacity .28s; }
+.opening-now .caption { opacity:0; }
+.opening-now .seal { scale:1.3; rotate:18deg; opacity:0; }
+.envelope-pocket,.pull-letter { pointer-events:none; position:absolute; opacity:0; }
+.envelope-pocket {
+  z-index:3; inset:0; border-radius:inherit; background:inherit;
+  clip-path:polygon(0 26%,50% 59%,100% 26%,100% 100%,0 100%);
+}
+.opening-now .envelope-pocket { opacity:1; }
+.pull-letter {
+  inset:15% 11% auto; height:72%; z-index:1; display:grid; align-content:start;
+  padding-top:14%; text-align:center; border-radius:2px; color:#365874;
+  background:var(--cream) url('jardin.png') center 20%/cover;
+  box-shadow:0 6px 24px #29486155; outline:1px solid #9bb5cc; outline-offset:-8px;
+  font:400 clamp(1.7rem,6vw,3rem)/1.05 "Mea Culpa",Georgia,serif;
+}
+.pull-letter i { font-style:normal; font-size:.75em; }
+.opening-now .pull-letter { animation:draw-letter 1.12s .48s cubic-bezier(.29,.12,.19,1) both; }
+.opening-now .envelope {
+  transform:none; opacity:1; animation:envelope-farewell .56s 1.40s cubic-bezier(.52,.03,.69,.45) both; transition:none;
+}
+@keyframes draw-letter {
+  0% { opacity:0; transform:translateY(25%) rotate(-1deg); }
+  21% { opacity:1; }
+  100% { opacity:1; transform:translateY(-42%) rotate(-4deg); }
+}
+@keyframes envelope-farewell {
+  0% { opacity:1; transform:none; }
+  100% { opacity:0; transform:translateY(16%) scale(1.07); }
+}
