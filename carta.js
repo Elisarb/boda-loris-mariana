@@ -94,13 +94,7 @@ if (intro) {
       heading.focus({ preventScroll: true });
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) reveal();
-    else {
-      const envelope = intro.querySelector('.envelope');
-      envelope.addEventListener('animationend', event => {
-        if (event.target === envelope && event.animationName === 'envelope-farewell') reveal();
-      });
-      setTimeout(reveal, 2200);
-    }
+    else setTimeout(reveal, 720);
   });
 }
 
