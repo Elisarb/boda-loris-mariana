@@ -456,3 +456,57 @@ footer.letter-signoff::before {
 .opening-now .envelope::before { transform:rotateX(165deg); filter:brightness(.92); }
 .opening-now .seal { scale:1; rotate:0deg; transform:translateY(8px); opacity:0; }
 .opening-now .caption { opacity:0; }
+
+/* The three layers share the proportions of the chosen artwork (1536 × 1024).
+   The flap follows the painted seam and includes the original wax seal. */
+.floral-envelope {
+  --floral-paper: url('sobre-tulipanes-blancos.webp');
+  width:min(100%,calc((100svh - 88px) * 1.5),740px);
+  box-shadow:none;
+  border-radius:0;
+  background:none;
+}
+.floral-envelope-art {
+  position:absolute; inset:0; pointer-events:none;
+  filter:drop-shadow(0 9px 14px #324a6040);
+}
+.floral-envelope-art::before {
+  content:""; position:absolute; inset:0;
+  background:var(--floral-paper) center/100% 100% no-repeat;
+  clip-path:inset(7.72% 4.53% 7.1% 4.65%);
+}
+.floral-envelope::before,.floral-envelope::after {
+  background:var(--floral-paper) center/100% 100% no-repeat;
+  border-radius:0;
+  opacity:0;
+}
+.floral-envelope::before {
+  z-index:3;
+  transform-origin:50% 7.72%;
+  clip-path:polygon(4.60% 7.60%,95.46% 7.60%,93.10% 13.9%,56.7% 55.2%,57.42% 58.0%,57.4% 63.0%,56.30% 67.3%,54.35% 69.4%,51.0% 71.3%,47.1% 71.15%,44.6% 69.2%,43.15% 66.6%,42.47% 62.3%,42.42% 57.5%,43.24% 55.15%,6.85% 13.9%);
+}
+.floral-envelope::after {
+  z-index:1;
+  transition:none;
+  clip-path:polygon(4.60% 7.60%,6.84% 13.90%,43.28% 54.90%,42.28% 57.5%,42.32% 62.5%,43.02% 66.8%,44.53% 69.42%,47% 71.38%,51.1% 71.55%,54.48% 69.62%,56.48% 67.48%,57.55% 63.12%,57.6% 57.8%,56.70% 54.95%,93.12% 13.90%,95.46% 7.60%,95.52% 93.1%,4.60% 93.1%);
+}
+.floral-envelope-interior {
+  position:absolute; inset:7.74% 4.6% 7%; z-index:0;
+  background:linear-gradient(180deg,#8faec8 0%,#b8d1e4 65%,#c2d9e8 100%);
+  box-shadow:0 8px 20px #30465c36, inset 0 8px 16px #45617e3c;
+  opacity:0; pointer-events:none;
+}
+.floral-envelope-interior::before {
+  content:""; position:absolute; inset:16% 12% 20%;
+  border:1px solid #e4daca;
+  background:linear-gradient(170deg,#fffdfa,#f4eee4);
+  box-shadow:0 4px 9px #3d57704d;
+  transition:transform .38s .57s cubic-bezier(.23,.61,.36,1);
+}
+.floral-envelope .opening { z-index:4; }
+.floral-envelope .caption { top:97%; background:#fbf9f5; border-color:#dbe5ec; }
+.opening-now .floral-envelope-art { opacity:0; }
+.opening-now .floral-envelope::before,
+.opening-now .floral-envelope::after,
+.opening-now .floral-envelope-interior { opacity:1; }
+.opening-now .floral-envelope-interior::before { transform:translateY(-19%); }
