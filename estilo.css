@@ -167,7 +167,7 @@ body,.cover-page {
   color:#304b67; background:#faf8f3d9; border-radius:12px;
   padding:3px 7px; font-size:.65rem;
 }
-.panel,.panel.blue,.panel.story { background:transparent; padding-block:clamp(20px,8vw,17px); }
+.panel,.panel.blue,.panel.story { background:transparent; padding-block:18px; }
 .panel::after { content:none; }
 .panel::before { opacity:.43; width:clamp(46px,12%,70px); }
 .painting { mask-image:radial-gradient(ellipse at center,#000 47%,transparent 76%); border-radius:0; }
@@ -320,7 +320,7 @@ body,.cover-page {
 .civil-photos .story-photos { margin:0 auto .65rem; }
 .civil-photos img { padding:5px; background:#fffdfa; outline:1px solid #d5e0e9; box-shadow:0 4px 13px #344b6026; }
 .civil-photos figcaption { color:#4b6580; font:500 .68rem/1.35 var(--sans); }
-.venue .arrival { padding:0; border:0; margin:clamp(1.8rem,6.3vw,2.65rem) auto 0; }
+.venue .arrival { padding:0; border:0; margin:clamp(1.8rem,6.3vw,2.65rem) auto 2px; }
 .dress-painting { width:min(100%,410px); mask-image:radial-gradient(ellipse at center,#000 58%,transparent 84%); }
 
 
