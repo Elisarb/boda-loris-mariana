@@ -191,7 +191,7 @@ body,.cover-page {
 }
 .inscription h1 { font-size:clamp(3rem,13cqw,5.9rem); }
 .panel h2 { font-size:clamp(3.2rem,10vw,5rem); }
-.event-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; margin-block:clamp(2.5rem,8vw,3.5rem); }
+.event-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; margin-block:clamp(2rem,6vw,3rem) clamp(3rem,9vw,4rem); }
 .event-pair h3 { margin:0 0 .3rem; font-size:2.35rem; }
 .event-pair time { font:500 .8rem var(--sans); }
 .event-pair section p { margin:.4rem 0 0; }
