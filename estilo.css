@@ -381,32 +381,43 @@ body,.cover-page {
 }
 .rsvp-deadline time { font:500 italic 1.2rem/1.2 var(--serif); letter-spacing:0; text-transform:none; }
 
-/* Baby-blue watercolor accents keep the warm paper and the botanicals in balance. */
-.panel.story#carta {
-  background:radial-gradient(ellipse at 50% 63%,#e0edf7a3 0%,#edf4f877 43%,transparent 73%);
+/* One paper ground, with blue watercolor that flows behind the sections. */
+.letter {
+  background:
+    radial-gradient(ellipse 95% 13% at 50% 37%,#dcecf6a8,transparent 100%),
+    radial-gradient(ellipse 84% 11% at 53% 86%,#dcecf6ba,transparent 100%),
+    repeating-linear-gradient(108deg,#637c9404 0 1px,transparent 1px 4px),#faf8f3;
 }
-#rsvp.panel {
-  background:radial-gradient(ellipse at 50% 65%,#dcebf7c9 0%,#e8f2f9b5 40%,transparent 75%);
-}
-.panel.venue::before,footer.letter-signoff::before {
-  content:""; position:static; display:block; width:clamp(34px,9vw,52px);
-  height:clamp(46px,12vw,68px); margin:0 auto .8rem;
-  background:url('tulipanes.png') center/contain no-repeat; animation:none;
-  opacity:.86; transform:rotate(-9deg);
-}
-footer.letter-signoff::before {
-  width:clamp(30px,8vw,42px); height:clamp(41px,10vw,56px);
-  margin-bottom:.4rem; transform:rotate(8deg);
-}
-
-.story .story-bridge {
-  max-width:32rem; margin:clamp(1.7rem,5vw,2.5rem) auto 0;
+.panel.story#carta { padding-bottom:clamp(18px,4vw,27px); }
+.panel.story + .panel.venue { padding-top:clamp(0px,1.5vw,9px); }
+.venue-intro { margin:0 auto; }
+.venue .venue-intro .story-bridge {
+  max-width:32rem; margin:0 auto .55rem;
   color:#3e5771; font-size:clamp(1.24rem,3.7vw,1.55rem);
   font-style:italic; line-height:1.38; text-wrap:balance;
 }
-.panel.story#carta:has(.story-bridge) { padding-bottom:clamp(18px,4vw,27px); }
-.panel.story + .panel.venue { padding-top:clamp(20px,4.6vw,30px); }
-.letter-signoff { margin-top:clamp(2rem,7vw,3rem); }
+.venue-intro h2 { margin-top:0; }
+footer.letter-signoff::before {
+  content:""; display:block; width:clamp(30px,8vw,42px); height:clamp(41px,10vw,56px);
+  margin:0 auto .4rem; background:url('tulipanes.png') center/contain no-repeat;
+  opacity:.86; transform:rotate(8deg);
+}
+.letter-signoff { padding:0 1.4rem clamp(2.5rem,8vw,4rem); text-align:center; }
 .letter-signoff .signature { margin:.35rem 0 .55rem; }
 .letter-signoff a { font:500 .72rem var(--sans); }
-#rsvp.panel { padding-bottom:clamp(4.5rem,12vw,6rem); }
+#rsvp.panel { padding-bottom:clamp(2.4rem,7vw,3.2rem); }
+
+.things-to-do h2 { font-size:clamp(2.75rem,8vw,4.2rem); text-wrap:balance; }
+.things-to-do .things-intro { margin:.45rem auto 1.2rem; max-width:29rem; }
+.local-guide { max-width:30rem; margin:0 auto; border-bottom:1px solid #8ca6bb61; }
+.local-guide details { padding:0; border-color:#8ca6bb61; }
+.local-guide summary {
+  list-style:none; display:flex; align-items:center; justify-content:space-between;
+  gap:.7rem; min-height:44px; padding:.6rem 0; font:500 1.17rem/1.23 var(--serif);
+}
+.local-guide summary::-webkit-details-marker { display:none; }
+.local-guide summary::after { content:""; flex:0 0 8px; width:8px; height:8px; margin:0 .3rem .22rem 0;
+  border:solid #527794; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.local-guide details[open] summary::after { transform:rotate(225deg); margin-bottom:0; }
+.things-to-do .local-guide details p { margin:0 0 .3rem; font-size:1.06rem; line-height:1.42; }
+.local-guide details a { display:inline-block; margin:0 0 .85rem; font:500 .75rem var(--sans); color:#3e5f7d; }
