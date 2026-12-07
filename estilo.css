@@ -460,7 +460,7 @@ footer.letter-signoff::before {
 /* The three layers share the proportions of the chosen artwork (1536 × 1024).
    The flap follows the painted seam and includes the original wax seal. */
 .floral-envelope {
-  --floral-paper: url('sobre-tulipanes-blancos.webp');
+  --floral-paper: url('sobre-tulipanes-blancos-v2.webp');
   width:min(100%,calc((100svh - 88px) * 1.5),740px);
   box-shadow:none;
   border-radius:0;
