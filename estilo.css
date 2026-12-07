@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Explora&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Explora&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500&display=swap');
 :root { --ink:#344b60; --cream:#f8f2e7; --blue:#dce9f3; --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; }
 * { box-sizing:border-box; }
@@ -392,7 +392,7 @@ body,.cover-page {
 .panel.story + .panel.venue { padding-top:clamp(0px,1.5vw,9px); }
 .venue-intro { margin:0 auto; }
 .venue .venue-intro .story-bridge {
-  max-width:32rem; margin:0 auto 1rem;
+  max-width:32rem; margin:0 auto clamp(2.5rem,8vw,4rem);
   color:#3e5771; font-size:clamp(1.24rem,3.7vw,1.55rem);
   font-style:italic; line-height:1.38; text-wrap:balance;
 }
