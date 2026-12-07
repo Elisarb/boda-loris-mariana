@@ -167,7 +167,7 @@ body,.cover-page {
   color:#304b67; background:#faf8f3d9; border-radius:12px;
   padding:3px 7px; font-size:.65rem;
 }
-.panel,.panel.blue,.panel.story { background:transparent; padding-block:clamp(32px,8vw,57px); }
+.panel,.panel.blue,.panel.story { background:transparent; padding-block:clamp(20px,8vw,17px); }
 .panel::after { content:none; }
 .panel::before { opacity:.43; width:clamp(46px,12%,70px); }
 .painting { mask-image:radial-gradient(ellipse at center,#000 47%,transparent 76%); border-radius:0; }
