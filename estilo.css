@@ -392,7 +392,7 @@ body,.cover-page {
 .panel.story + .panel.venue { padding-top:clamp(0px,1.5vw,9px); }
 .venue-intro { margin:0 auto; }
 .venue .venue-intro .story-bridge {
-  max-width:32rem; margin:0 auto clamp(2.5rem,8vw,4rem);
+  max-width:32rem; margin:0 auto clamp(1.5rem,8vw,2rem);
   color:#3e5771; font-size:clamp(1.24rem,3.7vw,1.55rem);
   font-style:italic; line-height:1.38; text-wrap:balance;
 }
