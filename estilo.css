@@ -239,7 +239,7 @@ body,.cover-page {
   line-height:1;
   gap:.03em;
 }
-.crest { width:clamp(48px,12cqw,70px); font-size:clamp(1.15rem,4.8cqw,1.8rem); }
+.crest { width:clamp(48px,12cqw,70px); font-size:clamp(.9rem,3.6cqw,1.35rem); flex-shrink:0; }
 .seal { font-size:clamp(1rem,4.5vw,1.9rem); }
 .crest .monogram-amp,.seal .monogram-amp { font-size:.62em; color:#73563e; padding:0; }
 .panel .event-date { font-weight:600; margin:.25rem 0 1.5rem; }
