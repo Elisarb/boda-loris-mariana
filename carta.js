@@ -100,7 +100,7 @@ if (intro) {
       heading.focus({ preventScroll: true });
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) reveal();
-    else setTimeout(reveal, 720);
+    else setTimeout(reveal, 1220);
   });
 }
 
