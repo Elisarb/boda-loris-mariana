@@ -83,7 +83,7 @@ summary { cursor:pointer; font-size:1.22rem; }
 }
 
 body,.cover-page {
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='205' height='152'%3E%3Ctext x='60' y='89' transform='rotate(-28 77 74)' fill='%23617f9b' fill-opacity='.085' font-family='Georgia' font-style='italic' font-size='27'%3EL%26amp;M%3C/text%3E%3C/svg%3E");
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='205' height='152'%3E%3Ctext x='60' y='89' transform='rotate(-28 77 74)' fill='%23617f9b' fill-opacity='.085' font-family='Georgia' font-style='italic' font-size='27'%3EM%26amp;L%3C/text%3E%3C/svg%3E");
 }
 .envelope { width:min(100%,calc((100svh - 46px) * 1.5),670px); aspect-ratio:3/2; }
 .seal { width:clamp(46px,15%,95px); top:57%; }
@@ -388,13 +388,25 @@ body,.cover-page {
 #rsvp.panel {
   background:radial-gradient(ellipse at 50% 65%,#dcebf7c9 0%,#e8f2f9b5 40%,transparent 75%);
 }
-.panel.venue::before,footer.panel::before {
+.panel.venue::before,footer.letter-signoff::before {
   content:""; position:static; display:block; width:clamp(34px,9vw,52px);
   height:clamp(46px,12vw,68px); margin:0 auto .8rem;
   background:url('tulipanes.png') center/contain no-repeat; animation:none;
   opacity:.86; transform:rotate(-9deg);
 }
-footer.panel::before {
+footer.letter-signoff::before {
   width:clamp(30px,8vw,42px); height:clamp(41px,10vw,56px);
   margin-bottom:.4rem; transform:rotate(8deg);
 }
+
+.story .story-bridge {
+  max-width:32rem; margin:clamp(1.7rem,5vw,2.5rem) auto 0;
+  color:#3e5771; font-size:clamp(1.24rem,3.7vw,1.55rem);
+  font-style:italic; line-height:1.38; text-wrap:balance;
+}
+.panel.story#carta:has(.story-bridge) { padding-bottom:clamp(18px,4vw,27px); }
+.panel.story + .panel.venue { padding-top:clamp(20px,4.6vw,30px); }
+.letter-signoff { margin-top:clamp(2rem,7vw,3rem); }
+.letter-signoff .signature { margin:.35rem 0 .55rem; }
+.letter-signoff a { font:500 .72rem var(--sans); }
+#rsvp.panel { padding-bottom:clamp(4.5rem,12vw,6rem); }
